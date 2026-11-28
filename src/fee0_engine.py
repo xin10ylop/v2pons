@@ -20,8 +20,8 @@ younger than CHECK_MAX_AGE blocks. A pool that fails is never traded.
 DRY_RUN=1 (default) does everything but sign and send: its buy lands LAND_BLOCKS after the block it was decided on, at the pool's real
 price then, its sell the same, and it logs the paper result. Live (DRY_RUN=0) needs WALLET, PRIVATE_KEY and RELAY (a FlipRelay owned by
 WALLET: deploy/relay_deploy.py); use a wallet and relay of their own, not flip_engine's (each process keeps its own nonces). One position
-at a time; MAX_TRADES_PER_DAY; DAILY_STOP_USD; STAKE_ETH at most STAKE_CAP_ETH (0.3: the most the line's pools take without our own buy
-eating the take-profit, research/hunt_oct26/REPORT_NOV16B.md). A sell that fails twice, or one that comes back under SANE_MIN of what the
+at a time; MAX_TRADES_PER_DAY; DAILY_STOP_USD; STAKE_ETH at most STAKE_CAP_ETH (default 0.3, never above
+STAKE_CAP_MAX_ETH 1.0: the most the line's pools took credibly with our own buy in them, research/hunt_oct26/REPORT_FEE0.md "Size"). A sell that fails twice, or one that comes back under SANE_MIN of what the
 pool's price said, writes HALT_FILE: no live buy until it is removed.
 
 Replay (REPLAY_FROM=<block> [REPLAY_TO=<block>]): runs the same code dry over past blocks (no exit test: there is no past state), to
@@ -51,7 +51,8 @@ LAUNCHER_CODE_HASH = env("LAUNCHER_CODE_HASH", "f554b29bdabadc9ff0388b9e48d16c9f
 LAUNCH_SELECTOR = env("LAUNCH_SELECTOR", "d27d1e00").lower().replace("0x", "")
 FAM_FEE = int(env("FAM_FEE", "0")); FAM_TICK_SPACING = int(env("FAM_TICK_SPACING", "60"))
 FAM_SQRT_P = int(env("FAM_SQRT_P", "2505036234966386302045715536678303"))            # 0: any launch price
-STAKE_CAP_ETH = 0.3
+STAKE_CAP_MAX_ETH = 1.0                                                            # hard ceiling: the most the line's pools took credibly (REPORT_FEE0, Nov 28)
+STAKE_CAP_ETH = min(float(env("STAKE_CAP_ETH", "0.3")), STAKE_CAP_MAX_ETH)
 STAKE_ETH = float(env("STAKE_ETH", "0.002")); STAKE_WEI = int(STAKE_ETH * 1e18); ETH_USD = float(env("ETH_USD", "3000"))
 TRIG_ETH = float(env("TRIG_ETH", "0.02")); TRIG_WEI = int(TRIG_ETH * 1e18)
 TRIGGER_MAX_BLOCKS = int(env("TRIGGER_MAX_BLOCKS", "2500"))                          # the crowd's first buy came at launch + 179..2113 (Nov 14-17)

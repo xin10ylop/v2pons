@@ -92,6 +92,28 @@ So the credible stake is about 5% of x: about 0.3 ETH now, and about 0.5-0.8 ETH
 now and about 0.5 ETH a day in an October-like week. Buying ahead of the crowd (launch + 3 to + 100 blocks) loses about 1% a trade: the
 crowd buys and sells about equally (gross buys 15-37 ETH per pool in 2000 blocks, net flow -1 to -3 ETH).
 
+## Nov 28: the line grew
+
+- **Volume:** 176 launches Nov 18-28, 46-51 a day on Nov 24, 27 and 28 (33 in the 11 hours to 22:00 UTC Nov 28), against 7-9 a day
+  in mid-November. Launch values are now 5.1-8.1 ETH (was 5.2). The launcher code, selector, fee, tick spacing and price are unchanged,
+  so the engine still arms on every launch.
+- **The crowd:** buys a median 26 ETH per pool in its first 2000 blocks (15 in mid-November). The virtual ETH reserve at our entry is a
+  median 7.3 ETH (5.9).
+- **The trade** (+8% / -5% / cap 2000, 92 trades on Nov 27-28, `earlyentry_nov25_28.out`): 0.1 ETH +6.5%, 0.3 ETH +6.4%, 0.5 ETH
+  +6.1%, 1 ETH +5.7%, 2 ETH +5.1%. Both days positive at every size (1 ETH: +2.59 ETH on 44 trades Nov 27, +2.62 ETH on 48 Nov 28).
+  A later sell no longer hurts: at 0.5 ETH, selling 10 blocks late gives +8.7%, 20 late +10.9%.
+- **Credible size now about 1 ETH:** a 1 ETH buy lifts the price 29%, a level the crowd reached by itself in 82% of pools, with 53% of
+  its buying done at or above it (Nov 13-17 at 0.3 ETH: 90% and 18%). At 2 ETH: 66% and 25%. The engine's stake cap is now a setting
+  (`STAKE_CAP_ETH`, default 0.3) with a hard ceiling of 1 ETH.
+- **At that pace:** about 1.4 ETH a day at 0.5 ETH a trade and about 2.6 ETH a day at 1 ETH, while the line keeps launching ~45 a day.
+  It has gone quiet for days before (0-3 a day Nov 13-15).
+
+The other Robinhood lines, same days (`census10d.out`, `familyscan_48h_nov28.out`, `lineoutsiders_*_nov28.out`): the 2.433 operator's
+3.0 ETH line (about 560 pools a day) still pulls on outsiders, 88-100% within 30 blocks of their buy against a 0% baseline; a new 2.0 ETH
+fee-0.3% line (20 pools) had 188 buyers and none sold before its pull. The 2.433 line itself has not come back (no pool with its token
+code or value); its operator's BNB line runs about 500 pairs a day and pulls on every real outside buy within 4 blocks
+(`../chase/bnb2433_seat_nov28.out`).
+
 ## Risks
 
 - **The operator can change the line** (fee, launcher, price) at any time. The engine then simply stops arming.

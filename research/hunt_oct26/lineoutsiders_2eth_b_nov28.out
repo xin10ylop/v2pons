@@ -1,0 +1,5 @@
+line fee 3000 ts 60 sqrtP 560227709747..: 1 pools in the last 48 h
+fleet: 0 senders; pools pulled 1/1, life to the pull median 840 blocks
+outsider buys: 1 from 1 senders
+   dust <0.001  n    1 | pulled within 10 blocks   0%, within 30   0%, never pulled   0% | the buyer sold before the pull   0% | bought at launch + median 244
+baseline: a random moment in a pulled pool's life is within 10 blocks of its pull 0% of the time

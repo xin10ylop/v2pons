@@ -1,0 +1,7 @@
+line fee 10000 ts 200 sqrtP 679394651928..: 140 pools in the last 6 h
+fleet: 112 senders; pools pulled 138/140, life to the pull median 4031 blocks
+outsider buys: 64 from 15 senders
+   dust <0.001  n   57 | pulled within 10 blocks  30%, within 30  88%, never pulled   0% | the buyer sold before the pull   4% | bought at launch + median 101
+   0.001-0.05   n    6 | pulled within 10 blocks  33%, within 30 100%, never pulled   0% | the buyer sold before the pull   0% | bought at launch + median 2358
+   0.05+        n    1 | pulled within 10 blocks   0%, within 30 100%, never pulled   0% | the buyer sold before the pull   0% | bought at launch + median 1810
+baseline: a random moment in a pulled pool's life is within 10 blocks of its pull 0% of the time

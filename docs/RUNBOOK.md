@@ -1708,8 +1708,11 @@ either check is never traded.
    log before removing the file.
 7. Stop: `sudo systemctl stop flip-fee0`. A position open at that moment stays in the relay and is sold at the next live start. The
    money: `relay_ops.py withdraw` then `payout`, with the same FLIP_ENV / FLIP_SERVICE in front.
-8. Stake steps: after 20 good trades, double `STAKE_ETH` (and the deposit). The line's pools take up to about 0.2-0.3 ETH a trade before
-   our own buy eats the take-profit; `STAKE_ETH` above 0.3 is refused.
+8. Stake steps: after 10-20 good trades, raise `STAKE_ETH` (and the deposit): $5, then 0.1, 0.5 and 1 ETH. `STAKE_ETH` above
+   `STAKE_CAP_ETH` is refused: 0.3 unless set, and never above 1.0 (Nov 28: pools of 5-8 ETH launches take about 1 ETH with our own buy
+   inside the crowd's own range; REPORT_FEE0 "Nov 28"). Scale the daily stop and count with it: at 1 ETH, for example
+   `STAKE_CAP_ETH=1`, `DAILY_STOP_USD=600` (about two bad days' worth of stops), `MAX_TRADES_PER_DAY=100` (the line ran about 50 a day
+   Nov 24-28). The relay must hold at least the stake.
 
 ## 5. Daily
 

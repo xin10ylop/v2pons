@@ -1,0 +1,7 @@
+last 48 h: 1669 no-hook native v4 pools in 506 launch families; 6 with 15+ pools
+  fee 1% ts 200 sqrtP 679394651928..: 457 pools (228/day); no crowd buy 22; rides 435: mean +2.0%, median +10.9%, won 397/435, pulled first 0, held to cap 38
+  fee 1% ts 200 sqrtP 526364174002..: 303 pools (152/day); no crowd buy 9; rides 294: mean -6.3%, median +9.2%, won 251/294, pulled first 0, held to cap 43
+  fee 0.01% ts 1 sqrtP 792280926924..: 212 pools (106/day); no crowd buy 15; rides 197: mean -3.5%, median +10.1%, won 151/197, pulled first 1, held to cap 57
+  fee 0% ts 60 sqrtP 250503623496..: 97 pools (48/day); no crowd buy 5; rides 92: mean +4.0%, median +9.9%, won 86/92, pulled first 0, held to cap 6
+  fee 0.3% ts 60 sqrtP 560227709747..: 20 pools (10/day); no crowd buy 0; rides 20: mean +6.8%, median +12.2%, won 19/20, pulled first 0, held to cap 1
+  fee 0.25% ts 25 sqrtP 158221564701..: 19 pools (10/day); no crowd buy 15; rides 4: mean -3.1%, median +12.0%, won 3/4, pulled first 0, held to cap 1

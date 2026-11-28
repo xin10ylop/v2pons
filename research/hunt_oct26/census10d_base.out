@@ -1,0 +1,10 @@
+last 10 days: 3331 v4 launches, 764 families; families with 40+ launches:
+native fee     ts  hook        sqrtP-prefix  total | 18 19 20 21 22 23 24 25 26 27 28 | sample launch value, selector, token code
+no     8388608  200 0x0469a4bd 186715998990    405 |  0 148 71 186  0  0  0  0  0  0  0 | 0.0000 ETH 0x1fad948c token 12018 B d8511363 
+no     8388608  200 0x0469a4bd 183018957502    360 |  0  0  0  4  0  0  0  1 216 134  5 | 0.0000 ETH 0x1fad948c token 12018 B d8511363 
+no     8388608  200 0x0469a4bd 184858236182    228 |  0  0  0 86 133  9  0  0  0  0  0 | 0.0000 ETH 0x1fad948c token 12018 B d8511363 
+no     8388608  200 0xbdf93814 101374177315    220 |  0 17  5 29  5 15 19 76 33 19  2 | 0.0000 ETH 0x765e827f token 2041 B 8a3a1f6a 
+no     8388608  200 0xb429d62f 797447091360    147 |  0 12  7 24 59  1 43  0  0  0  1 | 5.0000 ETH 0xdf40224a token 2041 B 8a3a1f6a 
+no     8388608  200 0xbdf93814 619201250418     72 |  0 10  6  6  1  8  2 17 13  8  1 | 0.0000 ETH 0x765e827f token 44 B 9f080c24 
+no     8388608  200 0xb429d62f 787149618249     55 |  0  1  0 11 20  4 19  0  0  0  0 | 0.0000 ETH 0xdf40224a token 12791 B f55d13b0 
+yes          0  200 0x5e320ea6 161014670830     41 |  0  0  0  6  1  2  9  7  8  5  3 | 0.0000 ETH 0xcdfe9b7c token 5799 B 9fa401bb 
