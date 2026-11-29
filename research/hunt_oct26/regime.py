@@ -87,6 +87,8 @@ for x in tr:
     eq += x["ret"] * s; pk = max(pk, eq); dd = max(dd, pk - eq)
 print(f"per trade: stdev {st.pstdev(x['ret'] for x in tr):.1%}, worst {min(x['ret'] for x in tr):+.1%}, best {max(x['ret'] for x in tr):+.1%}; "
       f"worst drawdown {dd:.2f} ETH; span {(rows[-1]['t'] - rows[0]['t']) / 86400:.1f} days by block time")
+w24 = min((sum(y["ret"] for y in tr if x["t"] <= y["t"] < x["t"] + 86400) * s, x["t"]) for x in tr)
+print(f"worst 24 hours (any start): {w24[0]:+.2f} ETH from {datetime.datetime.fromtimestamp(w24[1], datetime.timezone.utc):%m-%d %H:%M} UTC")
 print("\nby UTC day:")
 byd = collections.defaultdict(list)
 for x in tr:

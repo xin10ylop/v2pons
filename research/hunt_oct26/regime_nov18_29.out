@@ -1,43 +1,44 @@
-200 launches in 264 h
-stake 0.5 ETH: 184 trades, mean +4.7%, won 131, +0.35 ETH/day; crowd gross buys per pool median 15.1 ETH
-per trade: stdev 9.8%, worst -35.0%, best +18.5%; worst drawdown 0.34 ETH; span 12.3 days by block time
+192 launches in 264 h
+stake 0.5 ETH: 177 trades, mean +4.9%, won 127, +0.36 ETH/day; crowd gross buys per pool median 15.1 ETH
+per trade: stdev 9.8%, worst -35.0%, best +18.5%; worst drawdown 0.34 ETH; span 12.0 days by block time
+worst 24 hours (any start): -0.27 ETH from 11-17 17:23 UTC
 
 by UTC day:
-   11-16  n   6  mean  -0.2%  ETH  -0.01  crowd median  19.9
-   11-17  n  11  mean  +6.7%  ETH  +0.37  crowd median  20.5
+   11-17  n   9  mean  +7.7%  ETH  +0.35  crowd median  20.5
    11-18  n   7  mean  -7.4%  ETH  -0.26  crowd median  24.7
    11-23  n  44  mean  +4.9%  ETH  +1.07  crowd median   9.8
    11-24  n  10  mean  +8.0%  ETH  +0.40  crowd median  13.6
    11-25  n   5  mean  +4.9%  ETH  +0.12  crowd median  14.9
    11-27  n  54  mean  +6.2%  ETH  +1.68  crowd median  22.2
    11-28  n  47  mean  +4.2%  ETH  +0.99  crowd median  29.6
+   11-29  n   1  mean  -6.7%  ETH  -0.03  crowd median  21.2
 
 by UTC hour (6-hour blocks):
-   00-06  n  26  mean  +6.8%  ETH  +0.89  crowd median  19.0
+   00-06  n  24  mean  +7.2%  ETH  +0.87  crowd median  19.0
    06-12  n  11  mean  +9.6%  ETH  +0.53  crowd median  15.7
-   12-18  n  81  mean  +5.6%  ETH  +2.27  crowd median  17.0
-   18-24  n  66  mean  +2.0%  ETH  +0.67  crowd median  18.6
+   12-18  n  79  mean  +5.5%  ETH  +2.18  crowd median  17.0
+   18-24  n  63  mean  +2.4%  ETH  +0.74  crowd median  19.0
 
 by the crowd depth of the pool itself (not knowable at entry; for scale):
-     0- 10 ETH  n  55  mean  +3.0%
-    10- 20 ETH  n  51  mean  +4.4%
-    20- 35 ETH  n  36  mean  +5.3%
+     0- 10 ETH  n  53  mean  +3.1%
+    10- 20 ETH  n  49  mean  +5.0%
+    20- 35 ETH  n  33  mean  +5.0%
     35-999 ETH  n  42  mean  +6.9%
 
 rules (past only):
-   all                    took 184 mean  +4.7% ETH/day  +0.35 | skipped   0 mean  +0.0%
-   depth 3 >= 10          took 139 mean  +4.4% ETH/day  +0.25 | skipped  45 mean  +5.6%
-   depth 3 >= 15          took 101 mean  +3.9% ETH/day  +0.16 | skipped  83 mean  +5.7%
-   depth 3 >= 20          took  81 mean  +4.8% ETH/day  +0.16 | skipped 103 mean  +4.7%
-   depth 3 >= 25          took  63 mean  +5.5% ETH/day  +0.14 | skipped 121 mean  +4.3%
-   depth 5 >= 10          took 139 mean  +4.9% ETH/day  +0.27 | skipped  45 mean  +4.4%
-   depth 5 >= 15          took  98 mean  +4.5% ETH/day  +0.18 | skipped  86 mean  +5.0%
-   depth 5 >= 20          took  77 mean  +5.0% ETH/day  +0.16 | skipped 107 mean  +4.5%
-   depth 5 >= 25          took  64 mean  +5.7% ETH/day  +0.15 | skipped 120 mean  +4.3%
-   depth 8 >= 10          took 138 mean  +5.0% ETH/day  +0.28 | skipped  46 mean  +3.9%
-   depth 8 >= 15          took 108 mean  +4.7% ETH/day  +0.21 | skipped  76 mean  +4.7%
-   depth 8 >= 20          took  84 mean  +4.6% ETH/day  +0.16 | skipped 100 mean  +4.8%
-   depth 8 >= 25          took  61 mean  +5.0% ETH/day  +0.12 | skipped 123 mean  +4.6%
-   streak 3               took 143 mean  +5.7% ETH/day  +0.33 | skipped  41 mean  +1.5%
-   streak 5               took 147 mean  +5.2% ETH/day  +0.31 | skipped  37 mean  +2.8%
-   streak 8               took 160 mean  +5.1% ETH/day  +0.33 | skipped  24 mean  +2.1%
+   all                    took 177 mean  +4.9% ETH/day  +0.36 | skipped   0 mean  +0.0%
+   depth 3 >= 10          took 133 mean  +4.6% ETH/day  +0.25 | skipped  44 mean  +5.7%
+   depth 3 >= 15          took  97 mean  +4.1% ETH/day  +0.16 | skipped  80 mean  +5.8%
+   depth 3 >= 20          took  77 mean  +5.1% ETH/day  +0.16 | skipped 100 mean  +4.7%
+   depth 3 >= 25          took  62 mean  +5.4% ETH/day  +0.14 | skipped 115 mean  +4.6%
+   depth 5 >= 10          took 132 mean  +4.8% ETH/day  +0.26 | skipped  45 mean  +5.1%
+   depth 5 >= 15          took  95 mean  +4.6% ETH/day  +0.18 | skipped  82 mean  +5.2%
+   depth 5 >= 20          took  74 mean  +5.2% ETH/day  +0.16 | skipped 103 mean  +4.7%
+   depth 5 >= 25          took  64 mean  +5.7% ETH/day  +0.15 | skipped 113 mean  +4.4%
+   depth 8 >= 10          took 130 mean  +4.5% ETH/day  +0.25 | skipped  47 mean  +5.8%
+   depth 8 >= 15          took 100 mean  +4.3% ETH/day  +0.18 | skipped  77 mean  +5.6%
+   depth 8 >= 20          took  82 mean  +4.7% ETH/day  +0.16 | skipped  95 mean  +5.0%
+   depth 8 >= 25          took  61 mean  +5.0% ETH/day  +0.13 | skipped 116 mean  +4.8%
+   streak 3               took 138 mean  +5.7% ETH/day  +0.33 | skipped  39 mean  +1.9%
+   streak 5               took 141 mean  +5.2% ETH/day  +0.31 | skipped  36 mean  +3.6%
+   streak 8               took 152 mean  +4.8% ETH/day  +0.31 | skipped  25 mean  +5.1%
