@@ -78,20 +78,25 @@ for pid, bn in fam:
     rows.append(dict(bn=bn, t=ts.get(bn), ret=r, trig=trig, depth=depth))
 rows.sort(key=lambda x: x["bn"])
 tr = [x for x in rows if x["ret"] is not None]
-days = HOURS / 24
+days = max((rows[-1]["t"] - rows[0]["t"]) / 86400, 1e-9)                 # by block time: the chain runs under 10 blocks a second
 s = STAKE / 1e18
 print(f"stake {s:g} ETH: {len(tr)} trades, mean {st.mean(x['ret'] for x in tr):+.1%}, won {sum(x['ret'] > 0 for x in tr)}, "
       f"{sum(x['ret'] for x in tr) * s / days:+.2f} ETH/day; crowd gross buys per pool median {st.median(x['depth'] for x in rows):.1f} ETH")
+eq = pk = dd = 0.0
+for x in tr:
+    eq += x["ret"] * s; pk = max(pk, eq); dd = max(dd, pk - eq)
+print(f"per trade: stdev {st.pstdev(x['ret'] for x in tr):.1%}, worst {min(x['ret'] for x in tr):+.1%}, best {max(x['ret'] for x in tr):+.1%}; "
+      f"worst drawdown {dd:.2f} ETH; span {(rows[-1]['t'] - rows[0]['t']) / 86400:.1f} days by block time")
 print("\nby UTC day:")
 byd = collections.defaultdict(list)
 for x in tr:
-    byd[datetime.datetime.utcfromtimestamp(x["t"]).strftime("%m-%d")].append(x)
+    byd[datetime.datetime.fromtimestamp(x["t"], datetime.timezone.utc).strftime("%m-%d")].append(x)
 for d, xs in sorted(byd.items()):
     print(f"   {d}  n {len(xs):3d}  mean {st.mean(x['ret'] for x in xs):+6.1%}  ETH {sum(x['ret'] for x in xs) * s:+6.2f}  crowd median {st.median(x['depth'] for x in xs):5.1f}")
 print("\nby UTC hour (6-hour blocks):")
 byh = collections.defaultdict(list)
 for x in tr:
-    byh[datetime.datetime.utcfromtimestamp(x["t"]).hour // 6].append(x)
+    byh[datetime.datetime.fromtimestamp(x["t"], datetime.timezone.utc).hour // 6].append(x)
 for h, xs in sorted(byh.items()):
     print(f"   {h * 6:02d}-{h * 6 + 6:02d}  n {len(xs):3d}  mean {st.mean(x['ret'] for x in xs):+6.1%}  ETH {sum(x['ret'] for x in xs) * s:+6.2f}  crowd median {st.median(x['depth'] for x in xs):5.1f}")
 print("\nby the crowd depth of the pool itself (not knowable at entry; for scale):")

@@ -114,6 +114,21 @@ fee-0.3% line (20 pools) had 188 buyers and none sold before its pull. The 2.433
 code or value); its operator's BNB line runs about 500 pairs a day and pulls on every real outside buy within 4 blocks
 (`../chase/bnb2433_seat_nov28.out`).
 
+## Nov 28-29: paper at 0.5 ETH, and 12 days of it (`regime.py`, `regime_nov18_29.out`)
+
+- **The paper run** (from 22:48 UTC Nov 28): 9 trades, 2 won, mean -4.2%, -0.19 ETH. Two stops filled far past -5% (-24%, -15%). A
+  backtest of the same 9 pools gives -2.6% at 0.5 ETH (-0.7% at 0.02), so the engine follows the chain. Its buys landed 4-9 blocks
+  after the trigger (the backtest assumes 3). After 23:40 the line went quiet: no launch for 45 minutes and more.
+- **Why those pools lost:** the crowd bought about 11 ETH per pool, against about 35 in the 26 pools of the 6 hours before (+5.3% at
+  0.5 ETH there, 18 of 24 won). The launch wallets sold back as usual: 42 ETH over the 9 pools, 260 over the 26. One wallet making
+  many launches in a row is normal (`0x0714b887` made 9 in a row earlier that day); it is not a change in the line.
+- **12.3 days** (Nov 16-28, 184 trades at 0.5 ETH): mean +4.7%, 131 won, +4.3 ETH in all, so +0.35 ETH a day on average. Per trade
+  the stdev is 9.8%, the worst -35%, and the worst drawdown 0.34 ETH. By day: Nov 27 +1.68 ETH, Nov 28 +0.99 ETH, Nov 18 -0.26 ETH
+  (7 trades), and no launches at all Nov 19-22 and Nov 26. The busy-day figure (1.4 ETH a day at 0.5 ETH, above) is not the average.
+- **Sitting out does not pay.** No rule that looks only at past pools adds money. Skipping when the last 3-8 pools' crowds were thin
+  skips trades that do as well as the ones taken. Skipping while the last 3 trades average below zero lifts the mean to +5.7%, but it
+  ends slightly lower in total (0.33 against 0.35 ETH a day). Tonight's run is the size of the line's normal swings, not a break.
+
 ## Risks
 
 - **The operator can change the line** (fee, launcher, price) at any time. The engine then simply stops arming.
