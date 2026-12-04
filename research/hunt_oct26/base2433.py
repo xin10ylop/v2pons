@@ -51,6 +51,7 @@ if not pools:
 
 # launches: tx, sender nonce, token code
 lt = H.batch(url, [("eth_getTransactionByHash", [p[2]]) for p in pools], size=50, workers=4, tries=8)
+lt = [t or H.rpc(url, "eth_getTransactionByHash", [p[2]]) for p, t in zip(pools, lt)]
 codes = H.batch(url, [("eth_getCode", [p[3], "latest"]) for p in pools], size=50, workers=4, tries=8)
 vals = collections.Counter(round(int(t["value"], 16) / 1e18, 7) for t in lt if t)
 print(f"\nlaunch values: {vals.most_common(8)}")
@@ -75,6 +76,12 @@ frm, to = {}, {}
 for i in range(0, len(hashes), 500):
     for h, x in zip(hashes[i:i + 500], H.batch(url, [("eth_getTransactionByHash", [h]) for h in hashes[i:i + 500]], size=50, workers=4, tries=8)):
         frm[h] = x["from"].lower() if x else None; to[h] = (x["to"] or "").lower() if x else None
+for h in [h for h in hashes if frm.get(h) is None]:                    # the public RPCs drop some batch answers: retry one by one
+    for _ in range(4):
+        x = H.rpc(url, "eth_getTransactionByHash", [h])
+        if x:
+            frm[h] = x["from"].lower(); to[h] = (x["to"] or "").lower(); break
+print(f"swap transactions: {len(hashes)}, sender unknown for {sum(frm.get(h) is None for h in hashes)}")
 seen = collections.Counter()
 for p in P:
     for u in {frm.get(e[5]) for e in p["ev"]}:
@@ -89,7 +96,7 @@ print(f"ETH bought per pool after the launch block: median {st.median(buys):.2f}
 first = [next((e[0] - p["bn"] for e in p["ev"] if e[0] > p["bn"] and e[2] > 0), None) for p in P]
 print(f"first buy after the launch block at +{st.median([f for f in first if f is not None]) if any(f is not None for f in first) else '-'} blocks (median)")
 print(f"fleet: {len(fleet)} senders in {max(3, len(P) / 4):.0f}+ pools; top senders by pools: "
-      f"{[(u[:10], n) for u, n in seen.most_common(6)]}")
+      f"{[((u or '?')[:10], n) for u, n in seen.most_common(6)]}")
 tgt = collections.Counter(to.get(e[5]) for p in P for e in p["ev"] if e[2] > 0)
 print(f"buy targets: {[(a[:10], n) for a, n in tgt.most_common(5)]}")
 lwsell = [sum(-e[2] for e in p["ev"] if frm.get(e[5]) == p["lw"] and e[2] < 0) / 1e18 for p in P]
@@ -99,7 +106,7 @@ rows = []
 for p in P:
     for b, i, eth, sp, L, h in p["ev"]:
         u = frm.get(h)
-        if u in fleet or u == p["lw"] or eth <= 0 or b <= p["bn"]:
+        if u is None or u in fleet or u == p["lw"] or eth <= 0 or b <= p["bn"]:
             continue
         sells = [e for e in p["ev"] if frm.get(e[5]) == u and e[2] < 0 and e[0] >= b and (p["pull"] is None or e[0] <= p["pull"])]
         rows.append(dict(eth=eth / 1e18, gap=(p["pull"] - b) if p["pull"] else None, sold=bool(sells), back=sum(-e[2] for e in sells) / 1e18, u=u, at=b - p["bn"]))

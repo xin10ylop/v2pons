@@ -1,26 +1,76 @@
-base: native fee 5000 ts 100 no-hook launches in the last 24 h, by launch price:
+base: native fee 5000 ts 100 hook 0x0000000000000000000000000000000000000000 launches in the last 24 h, by launch price:
    sqrtP 1200247827855248915842804089732323  33 launches
 
 launch values: [(4.0, 33)]
 launch targets/selectors: [(('0x7c5f5a4b', '0xac9650d8'), 33)]
 launch senders: 33 distinct for 33 launches; nonce median 31
 token code hashes: [('63ad5291 = 2.433 TOKEN CODE', 33)]; token addresses ending 777: 33/33
+swap transactions: 3133, sender unknown for 0
 
-pools 33; pulled within 3600 blocks: 32; life to the pull: median 995 blocks (33.2 min), range 171-2097
-ETH bought per pool after the launch block: median 3.65, mean 4.14
+pools 33; pulled within 3600 blocks: 32; life to the pull: median 1176 blocks (39.2 min), range 171-2097
+ETH bought per pool after the launch block: median 4.10, mean 4.16
 first buy after the launch block at +8 blocks (median)
-fleet: 61 senders in 8+ pools; top senders by pools: [('0xe0b061c5', 27), ('0x7894f001', 26), ('0xf403955c', 26), ('0x7cf545ac', 26), ('0x9ee3b1c0', 26), ('0x894183b4', 26)]
-buy targets: [('0x987d5db8', 2069), ('0x6ff5693b', 28), ('0x10350290', 4), ('0x67d03631', 3), ('0x5ff137d4', 2)]
+fleet: 61 senders in 8+ pools; top senders by pools: [('0x7cf545ac', 27), ('0x7894f001', 26), ('0x54265e41', 26), ('0xc694ffc7', 26), ('0x894183b4', 26), ('0xf403955c', 26)]
+buy targets: [('0x987d5db8', 2079), ('0x6ff5693b', 28), ('0x10350290', 5), ('0x67d03631', 3), ('0x5ff137d4', 2)]
 launch wallet sells per pool: median 0.00 ETH
 
-outsider buys: 15 from 9 senders
-   dust <0.001  n   15 | pulled within 10 blocks  40%, within 30  47%, never   7% | sold before the pull  27% | at launch + median 865
+outsider buys: 17 from 10 senders
+   dust <0.001  n   17 | pulled within 10 blocks  41%, within 30  47%, never   6% | sold before the pull  29% | at launch + median 865
 baseline: a random moment in a pulled pool's life is within 10 blocks of its pull 1%, within 30 3%
-outsiders by ETH in: 0xe4e2075a in 0.002 back 0.000, 0xcbf231f9 in 0.001 back 0.000, 0x97a9d2b2 in 0.001 back 0.000, 0x82c2d8d0 in 0.000 back 0.000, 0x365e1be7 in 0.000 back 0.000, 0x44b70ca2 in 0.000 back 0.000, 0x1c31b930 in 0.000 back 0.000, 0xbdbebd58 in 0.000 back 0.000
+outsiders by ETH in: 0xe4e2075a in 0.003 back 0.000, 0xcbf231f9 in 0.001 back 0.000, 0x97a9d2b2 in 0.001 back 0.000, 0x82c2d8d0 in 0.000 back 0.000, 0x365e1be7 in 0.000 back 0.000, 0x44b70ca2 in 0.000 back 0.000, 0x1c31b930 in 0.000 back 0.000, 0x5ef6f429 in 0.000 back 0.000
+
+outsider buys, each: ETH, at launch +, blocks to the pull, sold back
+   0xcbf231f9 0.00085 ETH at +1356  pull      +3 back 0.00000
+   0xe4e2075a 0.00064 ETH at +1709  pull      +3 back 0.00000
+   0xe4e2075a 0.00032 ETH at +383   pull      +4 back 0.00000
+   0xe4e2075a 0.00064 ETH at +865   pull      +4 back 0.00000
+   0xe4e2075a 0.00064 ETH at +1320  pull      +4 back 0.00000
+   0x97a9d2b2 0.00064 ETH at +165   pull      +6 back 0.00000
+   0xe4e2075a 0.00048 ETH at +1370  pull      +6 back 0.00000
+   0x97a9d2b2 0.00013 ETH at +235   pull     +11 back 0.00000
+   0xcbf231f9 0.00007 ETH at +1301  pull     +58 back 0.00007
+   0x97a9d2b2 0.00006 ETH at +1709  pull    +239 back 0.00000
+   0xbdbebd58 0.00000 ETH at +1074  pull    +285 back 0.00000
+   0x82c2d8d0 0.00010 ETH at +12    pull    +286 back 0.00000
+   0x365e1be7 0.00010 ETH at +8     pull   +1019 back 0.00018
+   0x8d47ba07 0.00000 ETH at +899   pull   +1072 back 0.00000
+   0x44b70ca2 0.00010 ETH at +8     pull   +1316 back 0.00017
+   0x1c31b930 0.00010 ETH at +8     pull   +1368 back 0.00018
+   0x5ef6f429 0.00010 ETH at +8     pull   never back 0.00018
+
+net ETH into the pool after the launch block, by launch + blocks (median over pools): +10: 0.00, +30: 0.00, +100: 0.17, +300: 0.78, +1000: 2.21
+sample pool 0x0f91e18c27 launch 66082716 pull +246: first swaps (block +, ETH, sender, target)
+   +8     +0.00010 0x506b37c0 0x6ff5693b
+   +80    +0.06936 0x5b7d1d3d 0x987d5db8
+   +92    +0.07425 0xb544d475 0x987d5db8
+   +107   -0.05290 0x5b7d1d3d 0x6ff5693b
+   +108   +0.07500 0x33b7efa5 0x987d5db8
+   +125   +0.09915 0x0294749d 0x987d5db8
+   +135   +0.09900 0xe74d53db 0x987d5db8
+   +137   -0.06213 0x33b7efa5 0x6ff5693b
+   +150   +0.10000 0x06851e5c 0x987d5db8
+   +159   -0.01818 0x5b7d1d3d 0x6ff5693b
+   +162   +0.07500 0xf05fa908 0x987d5db8
+   +177   +0.05000 0x2bbddfd8 0x987d5db8
+   +192   +0.06981 0x74c51108 0x987d5db8
+   +195   -0.09861 0x06851e5c 0x6ff5693b
+   +208   +0.07500 0x99cb531b 0x987d5db8
+   +225   +0.09900 0x0713efe6 0x987d5db8
+   +227   -0.06326 0xf05fa908 0x6ff5693b
+   +235   +0.00013 0x97a9d2b2 0x67d03631
+   +246   +0.00000 0x86f55bf3 0x987d5db8 launch wallet
+
+every buy in launch +1..+20, all pools: (sender, pools it bought in, ETH, block +, target)
+   non-fleet 0x82c2d8d0 in 1 pools, 0.00010 ETH at +12 via 0x6ff5693b
+   non-fleet 0x365e1be7 in 1 pools, 0.00010 ETH at +8 via 0x6ff5693b
+   non-fleet 0x44b70ca2 in 1 pools, 0.00010 ETH at +8 via 0x6ff5693b
+   non-fleet 0x1c31b930 in 1 pools, 0.00010 ETH at +8 via 0x6ff5693b
+   non-fleet 0x5ef6f429 in 1 pools, 0.00010 ETH at +8 via 0x6ff5693b
+   early buys by (ETH, block +, target): [((0.0001, 8, '0x6ff5693b'), 24), ((0.0001, 10, '0x6ff5693b'), 1), ((0.0001, 11, '0x6ff5693b'), 1), ((0.0001, 9, '0x6ff5693b'), 1), ((0.0001, 12, '0x6ff5693b'), 1)]
 
 seat, paper, 0.05 ETH: buy at launch + k, sell h blocks later (fee 0.5% each way; -100% on a pull)
-   +1   | h3   n  33 mean  -1.0% won   0 | h6   n  33 mean  -1.0% won   0 | h10  n  33 mean  -1.0% won   0 | h20  n  33 mean  -1.0% won   0 | h50  n  33 mean  -0.5% won   4
-   +2   | h3   n  33 mean  -1.0% won   0 | h6   n  33 mean  -1.0% won   0 | h10  n  33 mean  -1.0% won   0 | h20  n  33 mean  -1.0% won   0 | h50  n  33 mean  -0.5% won   4
-   +3   | h3   n  33 mean  -1.0% won   0 | h6   n  33 mean  -1.0% won   0 | h10  n  33 mean  -1.0% won   0 | h20  n  33 mean  -1.0% won   0 | h50  n  33 mean  -0.1% won   8
-   +5   | h3   n  33 mean  -1.0% won   0 | h6   n  33 mean  -1.0% won   0 | h10  n  33 mean  -1.0% won   0 | h20  n  33 mean  -1.0% won   0 | h50  n  33 mean  +0.2% won   9
-   +10  | h3   n  33 mean  -1.0% won   0 | h6   n  33 mean  -1.0% won   0 | h10  n  33 mean  -1.0% won   0 | h20  n  33 mean  -1.0% won   0 | h50  n  33 mean  +0.7% won  13
+   +1   | h10  n  33 mean  -1.0% won   0 | h50  n  33 mean  -0.4% won   5 | h100 n  33 mean  +7.4% won  33 | h200 n  33 mean +20.0% won  32 | h400 n  33 mean +33.5% won  28 | h800 n  33 mean +37.8% won  20
+   +2   | h10  n  33 mean  -1.0% won   0 | h50  n  33 mean  -0.4% won   5 | h100 n  33 mean  +7.4% won  33 | h200 n  33 mean +19.9% won  32 | h400 n  33 mean +33.7% won  28 | h800 n  33 mean +38.0% won  20
+   +3   | h10  n  33 mean  -1.0% won   0 | h50  n  33 mean  -0.1% won   9 | h100 n  33 mean  +7.4% won  33 | h200 n  33 mean +19.8% won  32 | h400 n  33 mean +33.9% won  28 | h800 n  33 mean +37.9% won  20
+   +5   | h10  n  33 mean  -1.0% won   0 | h50  n  33 mean  +0.3% won  10 | h100 n  33 mean  +8.4% won  33 | h200 n  33 mean +20.3% won  32 | h400 n  33 mean +34.2% won  28 | h800 n  33 mean +37.6% won  20
+   +10  | h10  n  33 mean  -1.0% won   0 | h50  n  33 mean  +0.8% won  14 | h100 n  33 mean  +8.3% won  33 | h200 n  33 mean +21.8% won  32 | h400 n  33 mean +35.1% won  28 | h800 n  33 mean +38.1% won  20
