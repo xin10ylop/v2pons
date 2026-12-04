@@ -1,0 +1,26 @@
+base: native fee 5000 ts 100 no-hook launches in the last 24 h, by launch price:
+   sqrtP 1200247827855248915842804089732323  33 launches
+
+launch values: [(4.0, 33)]
+launch targets/selectors: [(('0x7c5f5a4b', '0xac9650d8'), 33)]
+launch senders: 33 distinct for 33 launches; nonce median 31
+token code hashes: [('63ad5291 = 2.433 TOKEN CODE', 33)]; token addresses ending 777: 33/33
+
+pools 33; pulled within 3600 blocks: 32; life to the pull: median 995 blocks (33.2 min), range 171-2097
+ETH bought per pool after the launch block: median 3.65, mean 4.14
+first buy after the launch block at +8 blocks (median)
+fleet: 61 senders in 8+ pools; top senders by pools: [('0xe0b061c5', 27), ('0x7894f001', 26), ('0xf403955c', 26), ('0x7cf545ac', 26), ('0x9ee3b1c0', 26), ('0x894183b4', 26)]
+buy targets: [('0x987d5db8', 2069), ('0x6ff5693b', 28), ('0x10350290', 4), ('0x67d03631', 3), ('0x5ff137d4', 2)]
+launch wallet sells per pool: median 0.00 ETH
+
+outsider buys: 15 from 9 senders
+   dust <0.001  n   15 | pulled within 10 blocks  40%, within 30  47%, never   7% | sold before the pull  27% | at launch + median 865
+baseline: a random moment in a pulled pool's life is within 10 blocks of its pull 1%, within 30 3%
+outsiders by ETH in: 0xe4e2075a in 0.002 back 0.000, 0xcbf231f9 in 0.001 back 0.000, 0x97a9d2b2 in 0.001 back 0.000, 0x82c2d8d0 in 0.000 back 0.000, 0x365e1be7 in 0.000 back 0.000, 0x44b70ca2 in 0.000 back 0.000, 0x1c31b930 in 0.000 back 0.000, 0xbdbebd58 in 0.000 back 0.000
+
+seat, paper, 0.05 ETH: buy at launch + k, sell h blocks later (fee 0.5% each way; -100% on a pull)
+   +1   | h3   n  33 mean  -1.0% won   0 | h6   n  33 mean  -1.0% won   0 | h10  n  33 mean  -1.0% won   0 | h20  n  33 mean  -1.0% won   0 | h50  n  33 mean  -0.5% won   4
+   +2   | h3   n  33 mean  -1.0% won   0 | h6   n  33 mean  -1.0% won   0 | h10  n  33 mean  -1.0% won   0 | h20  n  33 mean  -1.0% won   0 | h50  n  33 mean  -0.5% won   4
+   +3   | h3   n  33 mean  -1.0% won   0 | h6   n  33 mean  -1.0% won   0 | h10  n  33 mean  -1.0% won   0 | h20  n  33 mean  -1.0% won   0 | h50  n  33 mean  -0.1% won   8
+   +5   | h3   n  33 mean  -1.0% won   0 | h6   n  33 mean  -1.0% won   0 | h10  n  33 mean  -1.0% won   0 | h20  n  33 mean  -1.0% won   0 | h50  n  33 mean  +0.2% won   9
+   +10  | h3   n  33 mean  -1.0% won   0 | h6   n  33 mean  -1.0% won   0 | h10  n  33 mean  -1.0% won   0 | h20  n  33 mean  -1.0% won   0 | h50  n  33 mean  +0.7% won  13
